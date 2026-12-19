@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "How Many Agents",
+  "short_name": "Hm Agents?",
+  "description": "A 13-question quiz for designers, developers and managers. Find your step on Boris Cherny's AI ladder and what to do next. Answers stay in your browser.",
+  "lang": "en",
+  "categories": ["productivity"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F3EE",
+  "theme_color": "#20641C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

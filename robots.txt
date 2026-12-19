@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://how-many-agents.ledkov.design/sitemap.xml

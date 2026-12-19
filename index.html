@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-accent="forest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<title>How Many Agents — how much work AI does without you</title>
+<meta name="description" content="A 13-question quiz for designers, developers and managers. Find your step on Boris Cherny's AI ladder and what to do next. Answers stay in your browser.">
+<link rel="canonical" href="https://how-many-agents.ledkov.design/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Ivan Ledkov">
+<link rel="author" href="https://ivanledkov.com/">
+
+<meta name="theme-color" content="#20641C">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hm Agents?">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="How Many Agents">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:title" content="How Many Agents — how much work AI does without you">
+<meta property="og:description" content="A 13-question quiz for designers, developers and managers. Find your step on Boris Cherny's AI ladder and what to do next. Answers stay in your browser.">
+<meta property="og:url" content="https://how-many-agents.ledkov.design/">
+<meta property="og:image" content="https://how-many-agents.ledkov.design/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Many Agents quiz cover asking how much of your work AI does without you">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Many Agents — how much work AI does without you">
+<meta name="twitter:description" content="A 13-question quiz for designers, developers and managers. Find your step on Boris Cherny's AI ladder and what to do next. Answers stay in your browser.">
+<meta name="twitter:image" content="https://how-many-agents.ledkov.design/og-cover.png">
+<meta name="twitter:image:alt" content="How Many Agents quiz cover asking how much of your work AI does without you">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://how-many-agents.ledkov.design/#app",
+  "name": "How Many Agents",
+  "url": "https://how-many-agents.ledkov.design/",
+  "description": "A 13-question quiz for designers, developers and managers. Find your step on Boris Cherny's AI ladder and what to do next. Answers stay in your browser.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern browser with JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://how-many-agents.ledkov.design/og-cover.png",
+  "author": { "@id": "https://ivanledkov.com/#person" },
+  "publisher": { "@id": "https://ivanledkov.com/#person" }
+}
+</script>
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("how-many-agents.theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      var lang = localStorage.getItem("how-many-agents.lang");
+      if (lang === "ru" || lang === "en") document.documentElement.lang = lang;
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="leds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<noscript><p class="noscript">How Many Agents needs JavaScript. A 13-question quiz for designers, developers and managers. Find your step on Boris Cherny's AI ladder and what to do next. Answers stay in your browser.</p></noscript>
+
+<section class="ds-poster" id="welcome">
+  <div class="ds-poster__label">How Many Agents</div>
+  <div class="ds-poster__body">
+    <h1 class="ds-poster__question">How much of your work does AI do without you?</h1>
+    <p class="ds-poster__note">A 13-question quiz for designers, developers and managers. You get a step on Boris Cherny's ladder, a card to share, and three actions that move you up. Answers stay in this browser.</p>
+  </div>
+  <div class="ds-poster__bottom">
+    <button class="ds-action ds-action--on-accent ds-arrow" id="welcomeNext" type="button">Continue</button>
+  </div>
+</section>
+
+<div class="ds-app" id="app" hidden></div>
+<div class="ds-toast toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="ds-toast update-toast" id="updateToast" role="status" hidden>Updated. Reload for the latest version.</div>
+
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController) { hadController = true; return; }
+      var t = document.getElementById("updateToast");
+      t.hidden = false;
+      t.addEventListener("click", function () { location.reload(); });
+    });
+    addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); }
+</script>
+</body>
+</html>

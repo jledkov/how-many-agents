@@ -1,0 +1,72 @@
+/* How Many Agents: layout that belongs to this app only.
+   Colours, type, spacing and components come from LEDS (leds.css). */
+
+.noscript { padding: var(--space-3); }
+
+.ds-poster .ds-poster__note { max-width: 36ch; }
+
+#welcome .ds-poster__question { max-width: 16ch; }
+
+.screen-back { margin-top: var(--space-5); }
+
+.screen-title { margin-top: var(--space-4); }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--space-6);
+  margin-top: var(--space-5);
+}
+
+.topbar .ds-textbutton { min-height: var(--space-6); }
+
+.q-block { margin-top: var(--space-4); }
+
+.options { margin-top: var(--space-5); }
+
+.count-screen {
+  margin-inline: calc(var(--gutter-app) * -1);
+}
+
+.result-card { margin-inline: calc(var(--gutter-app) * -1); }
+
+.share-block { margin-top: var(--space-4); }
+
+.block { margin-top: var(--space-6); }
+
+.step-n { margin-top: var(--space-3); }
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3);
+  row-gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.about { margin-top: var(--space-6); }
+.about p + p { margin-top: var(--space-2); }
+.about-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.about-ver { margin-top: var(--space-3); color: var(--muted); font: var(--text-caption); }
+
+.install-steps { margin-top: var(--space-1); color: var(--muted); font: var(--text-caption); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.update-toast {
+  position: fixed;
+  left: var(--gutter-app);
+  right: var(--gutter-app);
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  cursor: pointer;
+}
+
+.file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

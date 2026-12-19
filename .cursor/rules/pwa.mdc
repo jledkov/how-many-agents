@@ -1,0 +1,12 @@
+---
+description: Rules for this PWA built on the LEDS design system. Use when creating or changing UI, manifest, service worker, meta tags, SEO, icons or the OG image.
+alwaysApply: true
+---
+
+Read `AGENTS.md` in the project root before working. In short:
+
+- Ask the owner for the app icon (1024x1024 PNG) and the OG image (1200x630). Never invent them. Keep the placeholders and say so in the first and last message.
+- Style only with LEDS (`.ds-*` classes and `var(--token)`); `app.css` holds this app's own layout only; do not edit `leds.css`.
+- No third-party runtime requests. Offline-first service worker; bump `CACHE` in `sw.js` when cached files change.
+- One `<h1>`, real descriptive text in static HTML, complete meta/OG/JSON-LD, absolute https URLs.
+- Run `npm run check:pwa -- <project>` from the design-system repository before finishing.
