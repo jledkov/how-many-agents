@@ -10,3 +10,4 @@ Read `AGENTS.md` in the project root before working. In short:
 - No third-party runtime requests. Offline-first service worker; bump `CACHE` in `sw.js` when cached files change.
 - One `<h1>`, real descriptive text in static HTML, complete meta/OG/JSON-LD, absolute https URLs.
 - Run `npm run check:pwa -- <project>` from the design-system repository before finishing.
+- Every screen keeps 40px (`var(--space-5)`) of empty padding at the bottom so links do not sit on the edge.

@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'how-many-agents';
-  const VERSION = '1.0.0';
+  const VERSION = '1.0.1';
   const SITE = 'how-many-agents.ledkov.design';
   const store = {
     get(k, d, session) {
@@ -63,6 +63,7 @@
         general: 'General',
         countLabel: 'agents working for you',
         counting: 'Working out your step…',
+        seeResult: 'See the result',
         yourResult: 'Your result',
         myCompany: (n) => 'My company — Step ' + n,
         ahead: (n) => 'I\'m ' + n + ' step' + (n === 1 ? '' : 's') + ' ahead of my company',
@@ -81,9 +82,12 @@
         compareSub: 'Your colleague takes the test from the link and sees the comparison.',
         read: 'Further reading',
         restart: 'Take it again',
+        retake: 'Take it again',
         installSub: 'Add it to your home screen to compare your progress in a month.',
         install: 'Install',
+        installApp: 'Install app',
         installIos: 'Share, then Add to Home Screen.',
+        installHint: 'Use the browser menu to install this app.',
         settings: 'Settings',
         toResult: 'Back to result',
         readTitle: 'Where this ladder comes from and what to read next',
@@ -95,18 +99,13 @@
         youPrefix: 'You: ', themPrefix: 'Colleague: ',
         language: 'Language', theme: 'Theme', light: 'Light', dark: 'Dark', auto: 'Auto',
         history: 'History', historyEmpty: 'Nothing yet — take the test.',
-        exportData: 'Export', importData: 'Import',
         del: 'Delete my data', delConfirm: 'Sure? Tap again to delete', delSub: 'Language, theme and history are stored only in this browser.',
-        about: 'About', aboutText: 'Made by Ivan Ledkov with Grok Build.',
-        privacy: 'Your answers never leave your browser — we collect nothing.',
+        aboutText: 'Made by Ivan Ledkov with Grok Build. Your answers never leave your browser — we collect nothing.',
         tLinkCopied: 'Link copied — send it to a colleague',
         tImageCopied: 'Image copied — paste it into your post',
         tImageSaved: 'Image saved',
         tCopyFail: 'Couldn\'t copy',
         tDeleted: 'Data deleted',
-        tExported: 'Data exported',
-        tImported: 'Data imported',
-        tImportFail: 'Couldn\'t import that file',
         today: 'today', yesterday: 'yesterday', daysAgo: (d) => d + ' days ago',
         post: (n, name, c) => 'My How Many Agents result — Step ' + n + ' · ' + name + '. My company — Step ' + c + '. How many agents work for you?',
         updated: 'Updated. Reload for the latest version.'
@@ -206,6 +205,7 @@
         general: 'Общее',
         countLabel: 'агентов работает на тебя',
         counting: 'Считаем твою ступень…',
+        seeResult: 'Смотреть результат',
         yourResult: 'Твой результат',
         myCompany: (n) => 'Моя компания — Step ' + n,
         ahead: (n) => 'Я обогнал(а) свою компанию на ' + n + ' ступени',
@@ -224,9 +224,12 @@
         compareSub: 'Коллега пройдёт тест по ссылке и увидит сравнение.',
         read: 'Почитать',
         restart: 'Пройти заново',
+        retake: 'Пройти снова',
         installSub: 'Сохрани на главный экран, чтобы через месяц сравнить прогресс.',
         install: 'Установить',
+        installApp: 'Установить приложение',
         installIos: 'Нажми «Поделиться», затем «На экран Домой».',
+        installHint: 'Установи приложение из меню браузера.',
         settings: 'Настройки',
         toResult: 'К результату',
         readTitle: 'Откуда эта лестница и что почитать дальше',
@@ -238,18 +241,13 @@
         youPrefix: 'Ты: ', themPrefix: 'Коллега: ',
         language: 'Язык', theme: 'Тема', light: 'Светлая', dark: 'Тёмная', auto: 'Авто',
         history: 'История', historyEmpty: 'Пока пусто — пройди тест.',
-        exportData: 'Экспорт', importData: 'Импорт',
         del: 'Удалить мои данные', delConfirm: 'Точно удалить? Нажми ещё раз', delSub: 'Язык, тема и история хранятся только в этом браузере.',
-        about: 'О проекте', aboutText: 'Сделал Иван Ледков вместе с Grok Build.',
-        privacy: 'Ответы не покидают браузер — мы ничего не собираем.',
+        aboutText: 'Сделал Иван Ледков вместе с Grok Build. Ответы не покидают браузер — мы ничего не собираем.',
         tLinkCopied: 'Ссылка скопирована — отправь коллеге',
         tImageCopied: 'Картинка скопирована — вставь её в пост',
         tImageSaved: 'Картинка сохранена',
         tCopyFail: 'Не получилось скопировать',
         tDeleted: 'Данные удалены',
-        tExported: 'Данные экспортированы',
-        tImported: 'Данные импортированы',
-        tImportFail: 'Не получилось импортировать файл',
         today: 'сегодня', yesterday: 'вчера', daysAgo: (d) => d + ' дн. назад',
         post: (n, name, c) => 'Мой результат в How Many Agents — Step ' + n + ' · ' + name + '. Моя компания — Step ' + c + '. А сколько агентов работает на тебя?',
         updated: 'Обновилось. Нажми, чтобы перезагрузить.'
@@ -474,7 +472,7 @@
         '<div class="ds-poster__body"><div class="ds-poster__number ds-trim-end" id="counter" aria-hidden="true">0</div>' +
         '<div class="ds-poster__label">' + t('countLabel') + '</div>' +
         '<h1 class="ds-sr-only">' + t('counting') + ' ' + agentsLabel(LADDER[r.level].agents) + '</h1></div>' +
-        '<div class="ds-t-body-l-strong">' + t('counting') + '</div></section>';
+        '<div class="count-foot" id="countFoot"><div class="ds-t-body-l-strong">' + t('counting') + '</div></div></section>';
     },
     result() {
       const role = S.role, r = score(role, S.ans), L = levelInfo(r), steps = stepsFor(role, r, S.ans);
@@ -490,8 +488,8 @@
         '<div class="ds-t-caption">' + D().company[r.company] + '</div>' +
         (gap >= 2 ? '<p class="ds-result__note">' + t('ahead', gap) + '</p>' : '') +
         '</div>' +
-        '<div class="share-block"><button class="ds-action ds-arrow" data-a="share">' + t('share') + '</button>' +
-        '<div><button class="ds-textbutton" data-a="save">' + t('saveImage') + '</button></div></div>' +
+        '<div class="share-block stack-actions"><button class="ds-action ds-arrow" data-a="share">' + t('share') + '</button>' +
+        '<button class="ds-action ds-arrow" data-a="save">' + t('saveImage') + '</button></div>' +
         (r.gate ? '<div class="block"><div class="ds-t-label ds-accent-text">' + t('almost', r.level + 1) + '</div><p class="ds-t-body-l">' + t('gate', r.median, r.gate) + '</p></div>' : '') +
         '<div class="block"><div class="ds-t-label ds-muted">' + (r.level < 4 ? t('stepsTo', r.level + 1) : t('whereNext')) + '</div>' +
         steps.map((s, i) => '<div class="step-n"><div class="ds-t-heading-l' + (i === 0 && r.gate ? ' ds-accent' : '') + '">' + (i + 1) + '</div><div class="ds-t-body-l-strong">' + s[0] + '</div><p class="ds-t-body-l">' + s[1] + '</p></div>').join('') +
@@ -500,10 +498,11 @@
         (L.zapier ? '<div class="step-n"><div class="ds-t-heading-m">≈ ' + L.zapier + '</div><div class="ds-t-caption ds-muted">' + t('zapierSub') + '</div></div>' : '') +
         '<div class="step-n"><div class="ds-t-heading-m">≈ ' + L.shapiro + '</div><div class="ds-t-caption ds-muted">' + t('shapiroSub') + '</div></div></div>' +
         (prev ? '<div class="block"><div class="ds-t-label ds-muted">' + t('progress') + '</div><div class="ds-t-heading-m">Step ' + prev.level + ' → Step ' + r.level + '</div></div>' : '') +
-        '<div class="block">' +
-        (S.friend ? '<button class="ds-action ds-arrow" data-a="compare">' + t('compareSeen') + '</button>' : '<button class="ds-action ds-arrow" data-a="copy-link">' + t('compare') + '</button><p class="ds-t-caption ds-muted">' + t('compareSub') + '</p>') +
-        '<div><button class="ds-textbutton ds-arrow" data-a="read">' + t('read') + '</button></div>' +
-        '<div><button class="ds-textbutton ds-arrow" data-a="restart">' + t('restart') + '</button></div></div>' +
+        '<div class="block stack-actions">' +
+        (S.friend ? '<button class="ds-action ds-arrow" data-a="compare">' + t('compareSeen') + '</button>' : '<button class="ds-action ds-arrow" data-a="copy-link">' + t('compare') + '</button>') +
+        (S.friend ? '' : '<p class="ds-t-caption ds-muted">' + t('compareSub') + '</p>') +
+        '<button class="ds-action ds-arrow" data-a="read">' + t('read') + '</button>' +
+        '<button class="ds-action ds-arrow" data-a="restart">' + t('restart') + '</button></div>' +
         installBlock() +
         '<div class="block"><button class="ds-textbutton" data-a="settings">' + t('settings') + '</button></div>' +
         '</section>';
@@ -523,7 +522,6 @@
       const common = GENERAL_IDS.concat(S.role === S.friend.role ? ROLE_IDS[S.role] : []);
       const diffs = common.map((id) => ({ id, d: Math.abs(S.ans[id] - S.friend.ans[id]) })).filter((x) => x.d > 0).sort((a, b) => b.d - a.d).slice(0, 3);
       return '<section>' +
-        '<button class="ds-textbutton ds-arrow-start screen-back" data-a="result">' + t('myResult') + '</button>' +
         '<h1 class="ds-t-heading-l screen-title">' + t('youAndThem') + '</h1>' +
         '<div class="compare-grid">' +
         '<div><div class="ds-t-label ds-muted">' + t('you') + '</div><div class="ds-t-display-xl ds-trim-end">' + me.level + '</div><div class="ds-t-caption">' + levelInfo(me).name + '</div></div>' +
@@ -534,7 +532,11 @@
         '<div class="block"><div class="ds-t-label ds-muted">' + (diffs.length ? t('diffs') : t('noDiffs')) + '</div>' +
         (diffs.length ? diffs.map((x) => '<div class="step-n"><div class="ds-t-body-l-strong">' + qText(x.id) + '</div><p class="ds-t-body-l">' + t('youPrefix') + oText(x.id, S.ans[x.id]) + '</p><p class="ds-t-body-l">' + t('themPrefix') + oText(x.id, S.friend.ans[x.id]) + '</p></div>').join('') : '<p class="ds-t-body-l">' + t('noDiffsText') + '</p>') +
         '</div>' +
-        '<div class="share-block"><button class="ds-action ds-arrow" data-a="share">' + t('share') + '</button><div><button class="ds-textbutton" data-a="save">' + t('saveImage') + '</button></div></div>' +
+        '<div class="share-block stack-actions"><button class="ds-action ds-arrow" data-a="share">' + t('share') + '</button>' +
+        '<button class="ds-action ds-arrow" data-a="save">' + t('saveImage') + '</button>' +
+        '<button class="ds-action ds-arrow" data-a="read">' + t('read') + '</button>' +
+        '<button class="ds-action ds-arrow" data-a="settings">' + t('settings') + '</button>' +
+        '<button class="ds-action ds-arrow" data-a="restart">' + t('retake') + '</button></div>' +
         '</section>';
     },
     settings() {
@@ -550,14 +552,10 @@
         '<div class="ds-group"><div class="ds-t-label ds-muted">' + t('history') + '</div>' +
         (hist.length ? hist.map((h) => '<div class="ds-unit ds-unit--static"><div class="ds-unit__title">Step ' + h.level + ' · ' + LADDER[h.level].name + '</div><div class="ds-unit__sub">' + fmtDate(h.date) + ' · ' + D().roles[h.role].who + '</div></div>').join('') : '<p class="ds-t-body-l">' + t('historyEmpty') + '</p>') +
         '</div>' +
-        '<div class="ds-row"><span class="ds-row__label">' + t('exportData') + '</span><button class="ds-textbutton ds-arrow" data-a="export">' + t('exportData') + '</button></div>' +
-        '<div class="ds-row"><span class="ds-row__label">' + t('importData') + '</span><button class="ds-textbutton ds-arrow" data-a="import">' + t('importData') + '</button></div>' +
-        '<input class="file-input" id="importFile" type="file" accept="application/json">' +
         installSettings() +
         '<div class="block"><button class="ds-textbutton" data-a="delete">' + (S.confirmDelete ? t('delConfirm') : t('del')) + '</button><p class="ds-t-caption ds-muted">' + t('delSub') + '</p></div>' +
-        '<div class="about"><div class="ds-t-label ds-muted">' + t('about') + '</div>' +
+        '<div class="about">' +
         '<p class="ds-t-body-l">' + t('aboutText') + '</p>' +
-        '<p class="ds-t-body-l">' + t('privacy') + '</p>' +
         '<div class="about-links"><a class="ds-link" href="https://ledkov.design" target="_blank" rel="noopener">ledkov.design</a>' +
         '<a class="ds-link" href="https://github.com/jledkov/how-many-agents" target="_blank" rel="noopener">GitHub</a></div>' +
         '<div class="about-ver ds-tnum">v' + VERSION + '</div></div>' +
@@ -579,9 +577,8 @@
   }
   function installSettings() {
     if (standalone()) return '';
-    if (deferredInstall) return '<div class="ds-row" id="installRow"><span class="ds-row__label">' + t('install') + '</span><button class="ds-textbutton ds-arrow" data-a="install">' + t('install') + '</button></div>';
-    if (isIos()) return '<div class="block"><p class="install-steps">' + t('installIos') + '</p></div>';
-    return '';
+    return '<div class="ds-row" id="installRow"><span class="ds-row__label">' + t('installApp') + '</span><button class="ds-textbutton ds-arrow" data-a="install">' + t('install') + '</button></div>' +
+      (isIos() ? '<p class="install-steps">' + t('installIos') + '</p>' : '');
   }
 
   function render() {
@@ -597,13 +594,15 @@
     app.innerHTML = screens[S.screen]();
     if (S.screen === 'count') runCounter();
     if (S.screen === 'result' || S.screen === 'compare') prepareCard();
-    const file = document.getElementById('importFile');
-    if (file) file.addEventListener('change', onImport);
   }
 
   function runCounter() {
     const r = score(S.role, S.ans), target = LADDER[r.level].agents, el = document.getElementById('counter');
-    const done = () => { el.textContent = agentsLabel(target); setTimeout(() => go('result'), 700); };
+    const done = () => {
+      el.textContent = agentsLabel(target);
+      const foot = document.getElementById('countFoot');
+      if (foot) foot.innerHTML = '<button class="ds-action ds-action--on-accent ds-arrow" data-a="count-next">' + t('seeResult') + '</button>';
+    };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || target === 0) { done(); return; }
     const t0 = performance.now(), dur = 1200;
     (function tick(now) {
@@ -621,8 +620,25 @@
     clearProgress();
   }
 
-  function cssVar(name) {
-    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function resolvedColor(cssValue, fallback) {
+    const probe = document.createElement('span');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;background:' + cssValue + ';color:' + cssValue;
+    document.body.appendChild(probe);
+    const style = getComputedStyle(probe);
+    const bg = style.backgroundColor;
+    const fg = style.color;
+    probe.remove();
+    const pick = (v) => v && v !== 'transparent' && v !== 'rgba(0, 0, 0, 0)' && v.indexOf('light-dark') === -1;
+    if (pick(bg) && bg !== 'rgba(0, 0, 0, 0)') return bg;
+    if (pick(fg)) return fg;
+    return fallback;
+  }
+  function themeDark() {
+    const forced = document.documentElement.getAttribute('data-theme');
+    if (forced === 'dark') return true;
+    if (forced === 'light') return false;
+    return matchMedia('(prefers-color-scheme: dark)').matches;
   }
   function wrap(ctx, text, maxW) {
     const lines = []; let cur = '';
@@ -632,8 +648,9 @@
   async function drawCard() {
     try { await document.fonts.ready; } catch (e) {}
     const r = score(S.role, S.ans), L = levelInfo(r), n = String(r.level);
-    const fill = cssVar('--accent') || '#20641c';
-    const ink = cssVar('--on-accent') || '#f4f3ee';
+    const dark = themeDark();
+    const fill = resolvedColor('var(--accent)', dark ? '#349433' : '#20641c');
+    const ink = resolvedColor('var(--on-accent)', dark ? '#121210' : '#f4f3ee');
     const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
     const x = c.getContext('2d'), F = (w, s) => w + ' ' + s + 'px system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif';
     x.fillStyle = fill; x.fillRect(0, 0, 1200, 630); x.fillStyle = ink; x.textBaseline = 'alphabetic';
@@ -689,37 +706,6 @@
   const shareUrl = () => location.href.split('?')[0] + '?r=' + S.code;
   async function copyText(text, msg) { try { await navigator.clipboard.writeText(text); toast(msg); } catch (e) { toast(t('tCopyFail')); } }
 
-  function exportData() {
-    const payload = {
-      lang: store.get('lang', 'en'),
-      theme: store.get('theme', 'auto'),
-      last: store.get('last', null),
-      history: store.get('history', [])
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = 'how-many-agents.json'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast(t('tExported'));
-  }
-  function onImport(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(String(reader.result));
-        if (data.lang === 'ru' || data.lang === 'en') { lang = data.lang; store.set('lang', lang); }
-        if (data.theme === 'light' || data.theme === 'dark' || data.theme === 'auto') setTheme(data.theme);
-        if (data.last) store.set('last', data.last);
-        if (Array.isArray(data.history)) store.set('history', data.history.slice(-20));
-        S.code = store.get('last', null);
-        toast(t('tImported'));
-        render();
-      } catch (err) { toast(t('tImportFail')); }
-    };
-    reader.readAsText(file);
-  }
   function setTheme(v) {
     store.set('theme', v);
     if (v === 'light' || v === 'dark') document.documentElement.setAttribute('data-theme', v);
@@ -755,17 +741,26 @@
         break;
       }
       case 'result': go('result'); break;
+      case 'count-next': go('result'); break;
       case 'share': await share(); break;
-      case 'save': saveImage(S.cardBlob || await S.card); toast(t('tImageSaved')); break;
+      case 'save': {
+        const blob = S.cardBlob || await S.card;
+        if (blob) { saveImage(blob); toast(t('tImageSaved')); }
+        break;
+      }
       case 'copy-link': await copyText(shareUrl(), t('tLinkCopied')); break;
       case 'compare': go('compare'); break;
       case 'read': go('read'); break;
-      case 'restart': clearProgress(); S.role = null; S.ans = {}; S.qi = 0; go('intro'); break;
+      case 'restart':
+        clearProgress();
+        S.role = null; S.ans = {}; S.qi = 0; S.friend = null; S.code = store.get('last', null);
+        if (location.search) history.replaceState(null, '', location.pathname);
+        go('intro');
+        break;
       case 'install':
         if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; render(); }
+        else toast(isIos() ? t('installIos') : t('installHint'));
         break;
-      case 'export': exportData(); break;
-      case 'import': document.getElementById('importFile').click(); break;
       case 'delete':
         if (!S.confirmDelete) { S.confirmDelete = true; render(); break; }
         ['lang', 'theme', 'history', 'last'].forEach((k) => store.del(k));

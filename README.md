@@ -12,7 +12,7 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 ## Data
 
-Language, theme, quiz progress and result history stay in this browser (`localStorage` and `sessionStorage`, keys start with `how-many-agents.`). Nothing is sent anywhere. Settings can export or import that data as a JSON file.
+Language, theme, quiz progress and result history stay in this browser (`localStorage` and `sessionStorage`, keys start with `how-many-agents.`). Nothing is sent anywhere. Settings can delete that data.
 
 ## Release
 

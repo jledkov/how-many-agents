@@ -1,0 +1,10 @@
+---
+description: Keep 40px of empty space at the bottom of every screen so links do not sit on the edge.
+alwaysApply: true
+---
+
+# Bottom padding
+
+On every screen, leave 40px of empty padding at the bottom so links and actions do not stick to the edge.
+
+Use the LEDS token: `padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px))`.
