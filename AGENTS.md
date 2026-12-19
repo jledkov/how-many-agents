@@ -13,7 +13,8 @@ This is a PWA built on **LEDS**, Ivan Ledkov's design system (plain CSS, no buil
 - Style only with LEDS classes (`.ds-*`) and tokens (`var(--space-3)`, `var(--accent)`). No raw colours or pixel sizes in `app.css`. Missing something: add it to the design system, then sync `leds.css`.
 - No third-party requests (CDN fonts, scripts, analytics). The font is the system font.
 - Offline-first service worker. **Bump `CACHE` in `sw.js` whenever a cached file changes.** Add every new file the first screen needs to `ASSETS`.
-- State in `localStorage`/IndexedDB under the `how-many-agents.` prefix, always in try/catch. Nothing leaves the device without the owner's approval. Provide Export/Import before 1.0.
+- State in `localStorage`/IndexedDB under the `how-many-agents.` prefix, always in try/catch. Nothing leaves the device without the owner's approval.
+- Every screen keeps 40px (`var(--space-5)`) of empty padding at the bottom so links do not sit on the edge.
 - Meta: one `<h1>` and at least 40 words of real text in the static HTML; title at most 60 characters; description 120-160; absolute https canonical, `og:url` equal to it; OG image 1200 x 630; JSON-LD `WebApplication`. Details: META-SEO.md.
 - Accessible: real buttons and links, ARIA state (`aria-checked`, `aria-selected`), 44 px touch targets, never block zoom.
 - Install prompts only after the user has completed something once; iOS gets the "Share, then Add to Home Screen" hint.

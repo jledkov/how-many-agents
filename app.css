@@ -3,6 +3,15 @@
 
 .noscript { padding: var(--space-3); }
 
+#welcome.ds-poster,
+.count-screen.ds-poster {
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+#app > section {
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
 .ds-poster .ds-poster__note { max-width: 36ch; }
 
 #welcome .ds-poster__question { max-width: 16ch; }
@@ -28,6 +37,17 @@
 .count-screen {
   margin-inline: calc(var(--gutter-app) * -1);
 }
+
+.count-foot { min-height: var(--space-6); }
+
+.stack-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.stack-actions .ds-action { display: block; }
 
 .result-card { margin-inline: calc(var(--gutter-app) * -1); }
 
@@ -68,5 +88,3 @@
   width: auto;
   cursor: pointer;
 }
-
-.file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
