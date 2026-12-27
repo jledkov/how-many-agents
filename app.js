@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'how-many-agents';
-  const VERSION = '1.0.1';
+  const VERSION = '1.0.2';
   const SITE = 'how-many-agents.ledkov.design';
   const store = {
     get(k, d, session) {
@@ -100,7 +100,7 @@
         language: 'Language', theme: 'Theme', light: 'Light', dark: 'Dark', auto: 'Auto',
         history: 'History', historyEmpty: 'Nothing yet — take the test.',
         del: 'Delete my data', delConfirm: 'Sure? Tap again to delete', delSub: 'Language, theme and history are stored only in this browser.',
-        aboutText: 'Made by Ivan Ledkov with Grok Build. Your answers never leave your browser — we collect nothing.',
+        aboutText: 'Made by Ivan Ledkov with Grok Build. Your answers stay in this browser. Vercel Web Analytics records page views.',
         tLinkCopied: 'Link copied — send it to a colleague',
         tImageCopied: 'Image copied — paste it into your post',
         tImageSaved: 'Image saved',
@@ -242,7 +242,7 @@
         language: 'Язык', theme: 'Тема', light: 'Светлая', dark: 'Тёмная', auto: 'Авто',
         history: 'История', historyEmpty: 'Пока пусто — пройди тест.',
         del: 'Удалить мои данные', delConfirm: 'Точно удалить? Нажми ещё раз', delSub: 'Язык, тема и история хранятся только в этом браузере.',
-        aboutText: 'Сделал Иван Ледков вместе с Grok Build. Ответы не покидают браузер — мы ничего не собираем.',
+        aboutText: 'Сделал Иван Ледков вместе с Grok Build. Ответы остаются в этом браузере. Vercel Web Analytics записывает просмотры страниц.',
         tLinkCopied: 'Ссылка скопирована — отправь коллеге',
         tImageCopied: 'Картинка скопирована — вставь её в пост',
         tImageSaved: 'Картинка сохранена',
