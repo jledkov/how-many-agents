@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-27)
+
+- Vercel Web Analytics records page views. Quiz answers stay in the browser.
+
 ## 1.0.1 (2026-12-19)
 
 - The count screen waits for a tap after the number animation.
